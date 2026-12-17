@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LCS Urutan Kejadian Pertandingan: Iteratif vs Rekursif</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>LCS Urutan Kejadian Pertandingan</h1>
+    <p>Membandingkan pola gol & kartu dua tim dengan Longest Common Subsequence — iteratif vs rekursif</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Pengaturan</h2>
+      <div class="grid">
+        <div><label for="teamA">Tim A</label><select id="teamA"></select></div>
+        <div><label for="teamB">Tim B</label><select id="teamB"></select></div>
+        <div><label for="size">Input size (jumlah kejadian, maks 1500)</label>
+          <input type="number" id="size" min="1" value="800">
+          <button class="sec" id="maxBtn" type="button">Maks</button></div>
+        <div><label for="reps">Pengulangan pengukuran</label>
+          <input type="number" id="reps" min="1" value="3"></div>
+      </div>
+      <p class="radios"><label style="display:block">Metode</label>
+        <label><input type="radio" name="mode" value="both" checked> Bandingkan keduanya</label>
+        <label><input type="radio" name="mode" value="iter"> Iteratif</label>
+        <label><input type="radio" name="mode" value="rec"> Rekursif</label></p>
+      <p><button id="runBtn">Jalankan</button></p>
+      <p class="hint" id="info"></p>
+      <p class="hint">Catatan: dataset FIFA17 tidak memuat log gol/kartu per pertandingan, sehingga urutan kejadian disimulasikan
+        secara deterministik dari statistik klub (Finishing &rarr; gol, Aggression &rarr; kartu).</p>
+    </section>
+
+    <div id="results" hidden>
+      <section class="card"><h2>Hasil</h2><p id="summary"></p>
+        <pre id="preview" class="pre"></pre>
+        <div class="scroll"><table id="table"></table></div></section>
+      <section class="card"><h2>Grafik Running Time</h2><canvas id="chart"></canvas></section>
+    </div>
+  </main>
+  <footer>Tugas Analisis Algoritma · Studi kasus: LCS urutan kejadian pertandingan</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="data/teams.js"></script>
+  <script src="js/algorithms.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
